@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Sumatif PAIBP Kelas 6 • Dzakironpedia.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f0f7ff;
+      --card-bg: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --accent: #f59e0b;
+      --accent-soft: #fef9c3;
+      --accent-border: #fde047;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg-page) 45%, #f8fafc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+      line-height: 1.6;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header Brand */
+    .brand-header {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      color: #ffffff;
+      padding: 22px 24px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.28);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .brand-header h1 {
+      font-size: clamp(1.25rem, 3.8vw, 1.65rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .brand-header p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--card-bg);
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border-light);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 3%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 4vw, 30px);
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border-light);
+    }
+
+    .question-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .q-pill {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .type-pill {
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .type-pill.pg {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .type-pill.mcma {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .type-pill.bs {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .q-topic {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* MCMA Instruction Banner */
+    .mcma-hint {
+      background: var(--purple-soft);
+      border-left: 4px solid var(--purple);
+      color: #4c1d95;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .mcma-hint.show {
+      display: block;
+    }
+
+    /* Visual Arabic / Table / Illustration Box */
+    .visual-box {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.9;
+      direction: rtl;
+    }
+
+    .arabic-inline {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      padding: 0 4px;
+      display: inline-block;
+      direction: rtl;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .mini-table th, .mini-table td {
+      padding: 10px 12px;
+      border: 1px solid #fde047;
+    }
+
+    .mini-table th {
+      background: #fef08a;
+      color: #713f12;
+      font-weight: 900;
+    }
+
+    .question-text {
+      font-size: clamp(1.06rem, 2.8vw, 1.2rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .options-list.bs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .options-list.bs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 1.01rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .option-btn.selected-mcma {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: #3b0764;
+    }
+
+    .option-btn.selected-mcma .opt-letter {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .option-btn.missed {
+      background: #ecfdf5;
+      border: 2px dashed var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.missed .opt-letter {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.6;
+    }
+
+    /* Lock Answer Button for MCMA */
+    .btn-lock-mcma {
+      margin-top: 16px;
+      width: 100%;
+      background: var(--purple);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 15px rgba(124, 58, 237, 0.25);
+      transition: background 0.2s ease;
+    }
+
+    .btn-lock-mcma.show {
+      display: flex;
+    }
+
+    .btn-lock-mcma:hover {
+      background: #6d28d9;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 20px;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+    }
+
+    .feedback-box.is-wrong {
+      background: #fef2f2;
+      border: 2px solid #fca5a5;
+    }
+
+    .feedback-status {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .is-correct .feedback-status {
+      color: var(--success);
+    }
+
+    .is-wrong .feedback-status {
+      color: var(--danger);
+    }
+
+    .correct-answer-label {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .explanation-text {
+      font-size: 0.96rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    /* Action Button */
+    .nav-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-next {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 24px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 15px rgba(2, 132, 199, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-next.show {
+      display: inline-flex;
+    }
+
+    .btn-next:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Result Screen */
+    .result-screen {
+      display: none;
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .result-screen.show {
+      display: block;
+    }
+
+    .trophy-icon {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .score-circle {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px auto;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.3);
+    }
+
+    .score-number {
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .stat-pill.benar {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .stat-pill.salah {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .result-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn-restart, .btn-blog {
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-restart {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-blog {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    /* Footer Brand */
+    .brand-footer {
+      text-align: center;
+      padding: 14px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .brand-footer a {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .brand-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="brand-header">
+      <div class="brand-badge">Latihan Soal Sumatif • Dzakironpedia.com</div>
+      <h1>Pendidikan Agama Islam &amp; Budi Pekerti (PAIBP)</h1>
+      <p>Kelas 6 SD • PG, PG Kompleks &amp; Benar-Salah (35 Soal)</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-card" id="progressCard">
+      <div class="progress-meta">
+        <span id="progressText">Progres: 1 / 35 Soal</span>
+        <span id="scoreLive">Benar: 0 / 35</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Main Quiz Card -->
+    <main class="quiz-card">
+      <div id="quizArea">
+        <div class="question-top">
+          <div class="badge-group">
+            <span class="q-pill" id="qNumberPill">Soal 1 dari 35</span>
+            <span class="type-pill pg" id="qTypePill">Pilihan Ganda</span>
+          </div>
+          <span class="q-topic" id="qTopicPill">Al-Qur'an Hadis</span>
+        </div>
+
+        <div class="mcma-hint" id="mcmaHint">
+          ☑️ Soal Pilihan Ganda Kompleks: Pilih <strong>lebih dari satu jawaban</strong> yang benar, lalu tekan tombol <strong>"Kunci &amp; Periksa Jawaban"</strong>.
+        </div>
+
+        <div class="visual-box" id="visualBox" style="display: none;"></div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <button type="button" class="btn-lock-mcma" id="btnLockMcma">🔒 Kunci &amp; Periksa Jawaban</button>
+
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-status" id="feedbackStatus"></div>
+          <div class="correct-answer-label" id="correctAnswerLabel"></div>
+          <div class="explanation-text" id="explanationText"></div>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-next" id="btnNext">Soal Berikutnya ➔</button>
+        </div>
+      </div>
+
+      <!-- Result Screen -->
+      <div class="result-screen" id="resultScreen">
+        <div class="trophy-icon" id="trophyIcon">🏆</div>
+        <h2 id="resultTitle">Alhamdulillah, Hebat Sekali!</h2>
+        <p id="resultSubtitle" style="color: var(--text-muted); font-weight: 700;">Kamu telah menyelesaikan seluruh latihan soal PAIBP Kelas 6.</p>
+
+        <div class="score-circle">
+          <span class="score-number" id="finalScore">100</span>
+          <span class="score-label">NILAI KAMU</span>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-pill benar" id="statBenar">✅ Benar: 0</div>
+          <div class="stat-pill salah" id="statSalah">❌ Salah: 0</div>
+        </div>
+
+        <div class="result-buttons">
+          <button type="button" class="btn-restart" id="btnRestart">🔄 Ulangi Latihan</button>
+          <a href="https://www.dzakironpedia.com/" class="btn-blog">🏠 Kembali ke Dzakironpedia.com</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="brand-footer">
+      <a href="https://www.dzakironpedia.com/">Media Belajar Interaktif • Dzakironpedia.com</a>
+    </footer>
+  </div>
+
+  <script>
+    const quizData = [
+      // ==================== BAGIAN I: PILIHAN GANDA (1 - 20) ====================
+      {
+        type: "pg",
+        topic: "Al-Qur'an • Arti Kata Q.S. Al-Insyirah",
+        visualType: "arabic",
+        visualContent: "ف\u064Eإ\u0650ن\u0651\u064E م\u064Eع\u064E ال\u0652ع\u064Fس\u0652ر\u0650 ي\u064Fس\u0652ر\u064Bا",
+        question: "Perhatikan potongan ayat ke-5 Surah Al-Insyirah di atas! Kata yang bergaris makna pada lafal <span class='arabic-inline'>ي\u064Fس\u0652ر\u064Bا</span> (yusran) memiliki arti ....",
+        options: [
+          "Kemudahan",
+          "Kesulitan",
+          "Kemenangan",
+          "Kesabaran"
+        ],
+        correctIndices: [0],
+        explanation: "Pada ayat 'Fa inna ma'al-'usri yusra', kata 'al-'usr' artinya kesulitan, sedangkan kata 'yusran' (<span class='arabic-inline'>ي\u064Fس\u0652ر\u064Bا</span>) artinya kemudahan."
+      },
+      {
+        type: "pg",
+        topic: "Al-Qur'an • Bacaan Gunah",
+        visualType: "arabic",
+        visualContent: "ف\u064Eإ\u0650ن\u0651\u064E م\u064Eع\u064E ال\u0652ع\u064Fس\u0652ر\u0650 ي\u064Fس\u0652ر\u064Bا",
+        question: "Perhatikan potongan Surah Al-Insyirah di atas! Bacaan gunah (suara dengung yang ditahan 2 harakat melalui pangkal hidung) terdapat pada kata ....",
+        options: [
+          "<span class='arabic-inline'>ف\u064Eإ\u0650ن\u0651\u064E</span> (karena terdapat huruf Nun bertasydid)",
+          "<span class='arabic-inline'>م\u064Eع\u064E</span> (karena terdapat huruf Ain berharakat fathah)",
+          "<span class='arabic-inline'>ال\u0652ع\u064Fس\u0652ر\u0650</span> (karena terdapat alif lam qamariyah)",
+          "<span class='arabic-inline'>ي\u064Fس\u0652ر\u064Bا</span> (karena diakhiri mad iwad)"
+        ],
+        correctIndices: [0],
+        explanation: "Bacaan gunah musyaddadah terjadi apabila terdapat huruf Nun bertasydid (<span class='arabic-inline'>ن\u0651</span>) atau Mim bertasydid (<span class='arabic-inline'>م\u0651</span>), seperti pada kata <span class='arabic-inline'>ف\u064Eإ\u0650ن\u0651\u064E</span>."
+      },
+      {
+        type: "pg",
+        topic: "Al-Qur'an • Pesan Pokok Q.S. Al-Insyirah",
+        visualType: "arabic",
+        visualContent: "ف\u064Eإ\u0650ذ\u064Eا ف\u064Eر\u064Eغ\u0652ت\u064E ف\u064Eان\u0652ص\u064Eب\u0652 \u06EB و\u064Eإ\u0650ل\u064Eى\u0670 ر\u064Eب\u0651\u0650ك\u064E ف\u064Eار\u0652غ\u064Eب\u0652",
+        question: "Ayat ke-7 dan ke-8 Surah Al-Insyirah di atas mengandung pesan pokok yang sangat penting bagi seorang muslim, yaitu ....",
+        options: [
+          "Apabila telah selesai mengerjakan suatu urusan kebaikan, segera kerjakan kebaikan lainnya dan hanya kepada Allah tempat berharap",
+          "Setelah selesai belajar, kita boleh bermalas-malasan sepanjang hari",
+          "Mengandalkan kemampuan diri sendiri tanpa perlu berdoa kepada Allah",
+          "Menyerah apabila menghadapi ujian yang terasa berat"
+        ],
+        correctIndices: [0],
+        explanation: "Surah Al-Insyirah mengajarkan etos kerja keras yang produktif (selesai satu urusan lanjutkan urusan baik berikutnya) serta berserah diri dan berharap hanya kepada Allah Swt."
+      },
+      {
+        type: "pg",
+        topic: "Al-Qur'an • Perilaku Optimis",
+        visualType: "none",
+        question: "Menjelang ujian kelulusan kelas 6, Naufal menghadapi soal-soal latihan matematika yang cukup sulit. Namun, ia teringat pesan Surah Al-Insyirah bahwa di balik kesulitan pasti ada kemudahan. Sikap optimis yang tepat dilakukan Naufal adalah ....",
+        options: [
+          "Terus berlatih mengerjakan soal dengan tekun sambil berdoa memohon kemudahan kepada Allah Swt.",
+          "Menyontek jawaban teman agar mendapat nilai bagus dengan cepat",
+          "Mengeluh kepada orang tua dan enggan belajar matematika lagi",
+          "Pasrah tanpa belajar karena yakin soal ujian pasti mudah"
+        ],
+        correctIndices: [0],
+        explanation: "Keyakinan bahwa Allah memberikan kemudahan bersama kesulitan menumbuhkan sikap optimis, tekun berusaha, dan tidak mudah berputus asa."
+      },
+      {
+        type: "pg",
+        topic: "Akidah • Makna Asmaul Husna Al-Waliy",
+        visualType: "none",
+        question: "Allah Swt. adalah satu-satunya pelindung dan penolong bagi orang-orang yang beriman dari segala marabahaya maupun kesesatan. Hal ini sesuai dengan Asmaul Husna Al-Waliy yang artinya Allah Maha ....",
+        options: [
+          "Melindungi / Maha Pelindung",
+          "Terpuji",
+          "Adil",
+          "Penyabar"
+        ],
+        correctIndices: [0],
+        explanation: "Al-Waliy berarti Allah Maha Melindungi. Dialah pelindung sejati bagi hamba-hamba-Nya yang beriman dan bertakwa."
+      },
+      {
+        type: "pg",
+        topic: "Akidah • Asmaul Husna Al-Adl",
+        visualType: "none",
+        question: "Allah Swt. memberikan balasan pahala bagi orang yang berbuat kebaikan dan memberikan hukuman yang setimpal bagi orang yang berbuat kejahatan tanpa menzalimi sedikit pun. Perilaku Allah tersebut mencerminkan Asmaul Husna ....",
+        options: [
+          "Al-'Adl (Maha Adil)",
+          "Al-Hamid (Maha Terpuji)",
+          "Al-Waliy (Maha Pelindung)",
+          "Ash-Shabur (Maha Penyabar)"
+        ],
+        correctIndices: [0],
+        explanation: "Al-'Adl berarti Allah Maha Adil. Keadilan Allah Swt. bersifat mutlak, sempurna, dan tidak pernah merugikan makhluk-Nya."
+      },
+      {
+        type: "pg",
+        topic: "Akidah • Meneladani Al-Adl",
+        visualType: "none",
+        question: "Sebagai ketua kelas 6, Farhan diminta membagi tugas piket kebersihan kelas untuk seluruh anggota kelompoknya. Perilaku Farhan yang mencerminkan keteladanan Asmaul Husna Al-'Adl adalah ....",
+        options: [
+          "Membagi tugas piket secara merata dan seimbang tanpa membeda-bedakan teman dekat",
+          "Memberikan tugas yang ringan hanya kepada sahabat dekatnya",
+          "Membebaskan dirinya sendiri dari jadwal piket karena merasa ketua kelas",
+          "Memberikan semua tugas berat kepada siswa baru"
+        ],
+        correctIndices: [0],
+        explanation: "Meneladani Al-'Adl diwujudkan dengan bersikap adil, objektif, dan tidak pilih kasih dalam mengambil keputusan maupun membagi tugas."
+      },
+      {
+        type: "pg",
+        topic: "Akidah • Meneladani Ash-Shabur",
+        visualType: "none",
+        question: "Saat mengantre pembagian makan siang di kegiatan perkemahan sekolah, ada adik kelas yang tidak sengaja menyenggol bahu Dika hingga air minumnya tumpah. Sikap Dika yang mencerminkan keteladanan Asmaul Husna Ash-Shabur (Maha Penyabar) adalah ....",
+        options: [
+          "Menahan amarah, memaafkan adik kelas tersebut, dan tetap tertib mengantre",
+          "Memarahi adik kelas itu di depan banyak orang",
+          "Menerobos barisan antrean paling depan sebagai ganti rugi",
+          "Membalas mendorong adik kelas tersebut"
+        ],
+        correctIndices: [0],
+        explanation: "Meneladani Ash-Shabur (Maha Penyabar) tampak pada kemampuan mengendalikan emosi, sabar dalam antrean, dan lapang dada memaafkan kesalahan orang lain."
+      },
+      {
+        type: "pg",
+        topic: "Akhlak • Adab Terhadap Tetangga",
+        visualType: "none",
+        question: "Rasulullah saw. berpesan bahwa barang siapa beriman kepada Allah dan hari akhir, hendaklah ia memuliakan tetangganya. Contoh perilaku yang mencerminkan adab baik terhadap tetangga adalah ....",
+        options: [
+          "Berbagi makanan saat memasak dan tidak membunyikan musik terlalu keras yang mengganggu istirahat tetangga",
+          "Membuang sampah dedaunan ke halaman rumah tetangga sebelah",
+          "Memarkir kendaraan di depan pintu gerbang rumah tetangga",
+          "Menceritakan keburukan tetangga kepada warga lain"
+        ],
+        correctIndices: [0],
+        explanation: "Adab bertetangga dalam Islam meliputi berbuat baik, berbagi rezeki, menjaga ketenangan, serta tidak menyakiti perasaan tetangga."
+      },
+      {
+        type: "pg",
+        topic: "Akhlak • Interaksi dengan Tetangga Non-Muslim",
+        visualType: "none",
+        question: "Di sebelah rumah keluarga Pak Ahmad tinggal keluarga Pak Markus yang beragama Kristen. Ketika Pak Markus sedang sakit dan dirawat di rumah sakit, sikap santun dan damai yang sesuai dengan ajaran Islam adalah ....",
+        options: [
+          "Menjenguk dan mendoakan kesembuhannya serta membantu keluarganya jika membutuhkan bantuan",
+          "Membiarkannya karena berbeda keyakinan agama",
+          "Mengajak berdebat tentang perbedaan agama di ruang perawatan",
+          "Melarang anak-anak bermain dengan anak Pak Markus"
+        ],
+        correctIndices: [0],
+        explanation: "Dalam urusan kemanusiaan dan bertetangga (muamalah), Islam mengajarkan berbuat baik, menjenguk orang sakit, dan menolong tetangga meskipun berbeda agama."
+      },
+      {
+        type: "pg",
+        topic: "Akhlak • Perilaku Toleran di Sekolah",
+        visualType: "none",
+        question: "Saat diskusi kelompok di kelas 6, anggota kelompok memiliki usulan yang berbeda-beda mengenai tema karya kerajinan tangan. Perilaku toleran yang tepat ditunjukkan dengan cara ....",
+        options: [
+          "Mendengarkan setiap pendapat teman dengan hormat dan bermusyawarah untuk mengambil keputusan bersama",
+          "Memaksakan pendapat pribadi agar harus diterima oleh semua anggota",
+          "Keluar dari kelompok karena usulannya tidak langsung dipilih",
+          "Mengejek ide teman yang dianggap kurang menarik"
+        ],
+        correctIndices: [0],
+        explanation: "Toleransi (tasamuh) di sekolah diwujudkan dengan menghargai perbedaan pendapat, tidak memaksakan kehendak, dan mengutamakan musyawarah."
+      },
+      {
+        type: "pg",
+        topic: "Akhlak • Menghargai Perbedaan di Masyarakat",
+        visualType: "none",
+        question: "Indonesia memiliki beragam suku bangsa, bahasa daerah, dan agama. Tindakan nyata yang mencerminkan sikap menghargai perbedaan dan menjaga hubungan baik di lingkungan masyarakat adalah ....",
+        options: [
+          "Ikut serta dalam kegiatan kerja bakti membersihkan lingkungan kampung bersama seluruh warga",
+          "Hanya mau menyapa warga yang berasal dari daerah asal yang sama",
+          "Mengganggu ketenangan warga yang sedang merayakan hari besar keagamaannya",
+          "Menganggap budaya daerah sendiri paling unggul dibanding daerah lain"
+        ],
+        correctIndices: [0],
+        explanation: "Gotong royong dan kerja bakti bersama warga tanpa memandang suku atau agama mempererat persaudaraan dan kerukunan sosial."
+      },
+      {
+        type: "pg",
+        topic: "Fikih • Pengertian Zakat",
+        visualType: "none",
+        question: "Mengeluarkan sebagian harta kekayaan tertentu yang telah mencapai nisab dan haul untuk diberikan kepada golongan yang berhak menerimanya (mustahik) dengan syarat-syarat tertentu disebut ....",
+        options: [
+          "Zakat",
+          "Infak",
+          "Sedekah",
+          "Hibah"
+        ],
+        correctIndices: [0],
+        explanation: "Zakat adalah kewajiban harta (rukun Islam ke-3) yang memiliki aturan khusus mengenai jumlah (nisab), waktu (haul), dan 8 golongan penerimanya."
+      },
+      {
+        type: "pg",
+        topic: "Fikih • Perbedaan Infak dan Sedekah",
+        visualType: "none",
+        question: "Perbedaan mendasar antara infak dan sedekah terletak pada bentuk pemberiannya, yaitu ....",
+        options: [
+          "Infak berupa harta benda/materi yang dibelanjakan di jalan Allah, sedangkan sedekah cakupannya lebih luas mencakup materi maupun nonmateri seperti senyum dan tenaga",
+          "Infak hukumnya wajib bagi seluruh manusia, sedangkan sedekah hukumnya makruh",
+          "Infak hanya boleh diberikan kepada keluarga, sedangkan sedekah hanya untuk fakir miskin",
+          "Infak diberikan dalam bentuk makanan saja, sedangkan sedekah hanya berupa uang"
+        ],
+        correctIndices: [0],
+        explanation: "Infak berkaitan khusus dengan pengeluaran harta/materi, sedangkan sedekah meliputi pemberian harta maupun kebaikan nonmateri (senyum tulus, menyingkirkan duri di jalan, ilmu)."
+      },
+      {
+        type: "pg",
+        topic: "Fikih • Golongan Penerima Zakat (Mustahik)",
+        visualType: "none",
+        question: "Dalam Surah At-Taubah ayat 60, Allah Swt. menetapkan 8 golongan orang yang berhak menerima zakat (mustahik). Berikut ini yang termasuk golongan penerima zakat adalah ....",
+        options: [
+          "Fakir, miskin, amil, mualaf, riqab, garimin, fisabilillah, dan ibnu sabil",
+          "Orang kaya raya, pejabat, dan pengusaha sukses",
+          "Anak yatim yang memiliki harta warisan berlimpah",
+          "Orang yang kuat bekerja tetapi malas mencari nafkah"
+        ],
+        correctIndices: [0],
+        explanation: "Delapan asnaf (golongan) penerima zakat sesuai Q.S. At-Taubah: 60 adalah fakir, miskin, amil, mualaf, riqab (hamba sahaya), garimin (orang berutang), fisabilillah, dan ibnu sabil."
+      },
+      {
+        type: "pg",
+        topic: "Fikih • Contoh Infak dan Sedekah",
+        visualType: "none",
+        question: "Setiap hari Jumat, Aisyah menyisihkan uang sakunya untuk dimasukkan ke kotak amal pembangunan masjid, sedangkan ketika bertemu teman di jalan ia selalu menyapa dengan senyum ramah. Berdasarkan bentuk pemberiannya, memasukkan uang ke kotak amal termasuk .... sedangkan menyapa dengan senyum termasuk ....",
+        options: [
+          "Infak ; Sedekah",
+          "Zakat fitrah ; Zakat mal",
+          "Zakat mal ; Infak",
+          "Wakaf ; Fidyah"
+        ],
+        correctIndices: [0],
+        explanation: "Mengeluarkan harta/uang untuk kepentingan kebaikan disebut infak, sedangkan kebaikan nonmateri seperti senyum ramah bernilai sedekah."
+      },
+      {
+        type: "pg",
+        topic: "Sejarah • Jasa Khalifah Abu Bakar Ash-Shiddiq",
+        visualType: "none",
+        question: "Setelah wafatnya Rasulullah saw., muncul sekelompok orang yang mengaku sebagai nabi palsu (seperti Musailamah Al-Kazzab) serta kelompok pembangkang yang enggan membayar zakat. Langkah tegas Khalifah Abu Bakar Ash-Shiddiq r.a. untuk menjaga keutuhan umat Islam adalah ....",
+        options: [
+          "Menumpas nabi-nabi palsu dan memerangi golongan pembangkang zakat (Perang Riddah)",
+          "Membiarkan mereka menyebarkan ajaran baru di Madinah",
+          "Memindahkan ibu kota pemerintahan ke kota Makkah",
+          "Menghapus kewajiban membayar zakat bagi penduduk"
+        ],
+        correctIndices: [0],
+        explanation: "Khalifah Abu Bakar Ash-Shiddiq r.a. bertindak tegas memerangi nabi palsu, kaum murtad, dan pembangkang zakat demi menjaga kemurnian akidah dan persatuan umat Islam."
+      },
+      {
+        type: "pg",
+        topic: "Sejarah • Pengumpulan Mushaf Al-Qur'an",
+        visualType: "none",
+        question: "Pada masa Khalifah Abu Bakar Ash-Shiddiq r.a., banyak sahabat penghafal Al-Qur'an yang gugur dalam Perang Yamamah. Atas usulan Umar bin Khattab r.a., Khalifah Abu Bakar segera memerintahkan pengumpulan lembaran ayat-ayat Al-Qur'an menjadi satu mushaf yang dipimpin oleh sahabat ....",
+        options: [
+          "Zaid bin Tsabit r.a.",
+          "Bilal bin Rabah r.a.",
+          "Khalid bin Walid r.a.",
+          "Usman bin Affan r.a."
+        ],
+        correctIndices: [0],
+        explanation: "Zaid bin Tsabit r.a. adalah penulis wahyu Rasulullah saw. yang ditunjuk oleh Khalifah Abu Bakar Ash-Shiddiq r.a. untuk memimpin panitia penghimpunan ayat-ayat Al-Qur'an."
+      },
+      {
+        type: "pg",
+        topic: "Sejarah • Jasa Khalifah Umar bin Khattab",
+        visualType: "none",
+        question: "Pada masa kepemimpinan Khalifah Umar bin Khattab r.a., wilayah kekuasaan Islam berkembang sangat luas. Salah satu jasa besar beliau dalam bidang administrasi pemerintahan dan penanggalan Islam adalah ....",
+        options: [
+          "Menetapkan kalender Hijriah yang dimulai dari peristiwa hijrah Nabi Muhammad saw.",
+          "Membangun Masjid Quba untuk pertama kalinya",
+          "Menyusun Piagam Madinah bersama suku Aus dan Khazraj",
+          "Memimpin pasukan dalam Perang Badar"
+        ],
+        correctIndices: [0],
+        explanation: "Khalifah Umar bin Khattab r.a. berjasa besar menata administrasi negara, membentuk lembaga peradilan, baitul mal, serta menetapkan kalender Hijriah."
+      },
+      {
+        type: "pg",
+        topic: "Sejarah • Teladan Kepemimpinan Khalifah",
+        visualType: "none",
+        question: "Khalifah Umar bin Khattab r.a. sering berjalan kaki seorang diri pada malam hari untuk melihat langsung keadaan rakyatnya, bahkan pernah memanggul sendiri karung gandum untuk diberikan kepada keluarga miskin yang kelaparan. Sikap Umar bin Khattab tersebut patut kita teladani dalam bentuk ....",
+        options: [
+          "Kepedulian sosial yang tinggi, rendah hati, dan bertanggung jawab terhadap sesama",
+          "Suka pamer bantuan agar dipuji oleh masyarakat",
+          "Hanya peduli kepada keluarga dan kerabat dekat",
+          "Menyerahkan semua urusan sosial kepada orang lain"
+        ],
+        correctIndices: [0],
+        explanation: "Kisah Khalifah Umar bin Khattab mengajarkan tanggung jawab pemimpin, kepekaan sosial, kerendahan hati, dan ketulusan membantu rakyat yang kesusahan."
+      },
+
+      // ==================== BAGIAN II: PILIHAN GANDA KOMPLEKS / MCMA (21 - 30) ====================
+      {
+        type: "mcma",
+        topic: "Al-Qur'an • Huruf Hijaiah Bersambung Q.S. Al-Insyirah",
+        visualType: "arabic",
+        visualContent: "أ\u064Eل\u064Eم\u0652  ن\u064Eش\u0652ر\u064Eح\u0652  ل\u064Eك\u064E  ص\u064Eد\u0652ر\u064Eك\u064E",
+        question: "Perhatikan ayat pertama Surah Al-Insyirah di atas! Pilihlah <strong>2 (dua) pernyataan</strong> yang benar mengenai penulisan huruf hijaiah bersambung pada ayat tersebut!",
+        options: [
+          "Pada kata <span class='arabic-inline'>ن\u064Eش\u0652ر\u064Eح\u0652</span>, huruf Ra (<span class='arabic-inline'>ر</span>) disambung dengan huruf Syin sebelumnya, tetapi tidak disambung dengan huruf Ha (<span class='arabic-inline'>ح</span>) sesudahnya",
+          "Pada kata <span class='arabic-inline'>ل\u064Eك\u064E</span>, huruf Lam (<span class='arabic-inline'>ل</span>) di awal kata bersambung dengan huruf Kaf (<span class='arabic-inline'>ك</span>) di akhir kata",
+          "Pada kata <span class='arabic-inline'>أ\u064Eل\u064Eم\u0652</span>, huruf Alif (<span class='arabic-inline'>أ</span>) bersambung langsung dengan huruf Lam (<span class='arabic-inline'>ل</span>)",
+          "Semua huruf pada kata <span class='arabic-inline'>ص\u064Eد\u0652ر\u064Eك\u064E</span> ditulis bersambung menjadi satu rangkaian tanpa terputus"
+        ],
+        correctIndices: [0, 1],
+        explanation: "Huruf Alif (أ), Dal (د), dan Ra (ر) termasuk huruf yang tidak bisa menyambung huruf setelahnya, sehingga terpisah dari huruf di sebelah kirinya."
+      },
+      {
+        type: "mcma",
+        topic: "Al-Qur'an • Sikap Optimis & Tawakal Q.S. Al-Insyirah",
+        visualType: "none",
+        question: "Pilihlah <strong>3 (tiga) perilaku</strong> sehari-hari yang sesuai dengan pesan Surah Al-Insyirah tentang sikap optimis dan berserah diri kepada Allah Swt.!",
+        options: [
+          "Tetap bersemangat belajar dan berusaha meskipun pernah mendapat nilai yang kurang memuaskan",
+          "Berdoa memohon pertolongan dan kelapangan hati kepada Allah saat menghadapi masalah",
+          "Mengisi waktu luang setelah menyelesaikan tugas dengan membaca buku atau membantu orang tua",
+          "Mudah mengeluh dan menyalahkan keadaan ketika menghadapi kesulitan"
+        ],
+        correctIndices: [0, 1, 2],
+        explanation: "Surah Al-Insyirah mengajarkan sikap optimis (yakin ada kemudahan di balik kesulitan), produktif mengisi waktu, dan senantiasa bertawakal kepada Allah."
+      },
+      {
+        type: "mcma",
+        topic: "Akidah • Pasangan Asmaul Husna dan Artinya",
+        visualType: "none",
+        question: "Pilihlah <strong>3 (tiga) pasangan</strong> Asmaul Husna beserta artinya yang benar di bawah ini!",
+        options: [
+          "Al-Waliy = Allah Maha Melindungi",
+          "Al-Hamid = Allah Maha Terpuji",
+          "Ash-Shabur = Allah Maha Penyabar",
+          "Al-'Adl = Allah Maha Mematikan"
+        ],
+        correctIndices: [0, 1, 2],
+        explanation: "Al-Waliy artinya Maha Melindungi, Al-Hamid artinya Maha Terpuji, Ash-Shabur artinya Maha Penyabar, sedangkan Al-'Adl artinya Maha Adil."
+      },
+      {
+        type: "mcma",
+        topic: "Akidah • Penerapan Asmaul Husna Sehari-hari",
+        visualType: "none",
+        question: "Pilihlah <strong>2 (dua) contoh perilaku</strong> yang mencerminkan keteladanan nilai Asmaul Husna Al-Hamid (Maha Terpuji) dan Al-Waliy (Maha Pelindung)!",
+        options: [
+          "Membiasakan mengucapkan kalimat tahmid (Alhamdulillah) dan bersyukur atas setiap nikmat Allah (Al-Hamid)",
+          "Menjaga dan melindungi adik serta teman yang lemah dari gangguan orang lain (Al-Waliy)",
+          "Meminta pujian kepada guru setiap kali selesai membantu teman",
+          "Hanya bersyukur apabila mendapatkan hadiah yang mahal saja"
+        ],
+        correctIndices: [0, 1],
+        explanation: "Meneladani Al-Hamid diwujudkan dengan memperbanyak puji syukur kepada Allah dan berakhlak terpuji, sedangkan Al-Waliy diwujudkan dengan melindungi sesama."
+      },
+      {
+        type: "mcma",
+        topic: "Akhlak • Adab Terhadap Tetangga dan Non-Muslim",
+        visualType: "none",
+        question: "Pilihlah <strong>2 (dua) sikap</strong> yang sesuai dengan ajaran Islam dalam menjaga hubungan baik dengan tetangga maupun warga non-Muslim!",
+        options: [
+          "Saling menyapa dengan ramah, menghormati hak-hak tetangga, dan menjaga kerukunan lingkungan",
+          "Menghormati tetangga non-Muslim yang sedang melaksanakan ibadah sesuai keyakinannya tanpa mengganggu",
+          "Ikut serta dalam ritual ibadah agama lain demi menjaga pertemanan",
+          "Membuat kegaduhan di malam hari sehingga tetangga sulit beristirahat"
+        ],
+        correctIndices: [0, 1],
+        explanation: "Islam mengajarkan toleransi sosial: saling menghormati, berbuat baik kepada tetangga, serta menghargai kebebasan beribadah tanpa mencampuradukkan akidah."
+      },
+      {
+        type: "mcma",
+        topic: "Akhlak • Toleransi dan Menghargai Perbedaan",
+        visualType: "none",
+        question: "Dalam kehidupan bermasyarakat yang majemuk, sikap toleransi sangat diperlukan. Pilihlah <strong>3 (tiga) perilaku</strong> yang mencerminkan sikap menghargai perbedaan!",
+        options: [
+          "Berteman dengan siapa saja tanpa membeda-bedakan suku, warna kulit, maupun status ekonomi",
+          "Menghargai perbedaan pendapat saat rapat karang taruna atau musyawarah kelas",
+          "Menolong tetangga yang terkena musibah banjir meskipun berbeda keyakinan",
+          "Mengejek logat bahasa daerah teman yang baru pindah dari luar pulau"
+        ],
+        correctIndices: [0, 1, 2],
+        explanation: "Menghargai perbedaan suku, pendapat, dan membantu sesama dalam kemanusiaan adalah wujud nyata sikap toleran dan menjaga persatuan."
+      },
+      {
+        type: "mcma",
+        topic: "Fikih • Dasar dan Tujuan Zakat, Infak, Sedekah",
+        visualType: "none",
+        question: "Pilihlah <strong>2 (dua) pernyataan</strong> yang benar mengenai dasar pelaksanaan dan tujuan zakat, infak, serta sedekah dalam Islam!",
+        options: [
+          "Zakat merupakan rukun Islam ketiga yang bertujuan menyucikan harta dan jiwa serta membantu fakir miskin",
+          "Infak dan sedekah melatih kepedulian sosial, menghilangkan sifat kikir, dan mempererat persaudaraan",
+          "Mengeluarkan zakat dan sedekah akan membuat harta seseorang menjadi habis dan miskin",
+          "Zakat fitrah hanya wajib dibayarkan oleh orang-orang yang sudah lanjut usia"
+        ],
+        correctIndices: [0, 1],
+        explanation: "Zakat adalah rukun Islam ke-3 yang menyucikan harta/jiwa, sementara infak dan sedekah menumbuhkan empati sosial dan keberkahan rezeki."
+      },
+      {
+        type: "mcma",
+        topic: "Fikih • Ketentuan Zakat, Infak, dan Sedekah",
+        visualType: "table",
+        tableHeaders: ["Jenis Ibadah", "Hukum", "Ketentuan Waktu & Penerima"],
+        tableRows: [
+          ["Zakat Fitrah", "Wajib (Fardu Ain)", "Bulan Ramadan s.d. sebelum salat Id; untuk 8 asnaf"],
+          ["Infak", "Sunah (sangat dianjurkan)", "Kapan saja; berupa harta untuk kebaikan umum/sesama"],
+          ["Sedekah", "Sunah (sangat dianjurkan)", "Kapan saja; berupa materi maupun nonmateri (senyum/jasa)"]
+        ],
+        question: "Perhatikan tabel di atas! Pilihlah <strong>2 (dua) kesimpulan</strong> yang benar mengenai perbedaan zakat, infak, dan sedekah!",
+        options: [
+          "Zakat fitrah memiliki batas waktu pelaksanaan tertentu dan penerimanya ditentukan khusus (8 asnaf), sedangkan infak dan sedekah waktunya bebas",
+          "Sedekah dapat dilakukan meskipun seseorang tidak memiliki uang dengan cara tersenyum tulus atau membantu tenaga",
+          "Infak hanya boleh diberikan pada bulan Ramadan saja",
+          "Hukum zakat fitrah dan sedekah sama-sama sunah muakkad"
+        ],
+        correctIndices: [0, 1],
+        explanation: "Zakat terikat aturan nisab/waktu dan 8 golongan penerima, sedangkan infak dan sedekah dapat ditunaikan kapan saja kepada siapa saja yang membutuhkan."
+      },
+      {
+        type: "mcma",
+        topic: "Sejarah • Jasa Khalifah Abu Bakar Ash-Shiddiq",
+        visualType: "none",
+        question: "Pilihlah <strong>2 (dua) jasa besar</strong> Khalifah Abu Bakar Ash-Shiddiq r.a. selama memimpin umat Islam!",
+        options: [
+          "Mengumpulkan dan membukukan lembaran ayat-ayat Al-Qur'an menjadi satu mushaf atas usulan Umar bin Khattab",
+          "Menjaga stabilitas negara dengan menumpas nabi palsu dan kelompok pembangkang zakat",
+          "Menetapkan awal tahun baru kalender Hijriah",
+          "Membangun kota Kufah dan Basrah sebagai pusat pemerintahan"
+        ],
+        correctIndices: [0, 1],
+        explanation: "Dua jasa monumental Khalifah Abu Bakar Ash-Shiddiq r.a. adalah penghimpunan mushaf Al-Qur'an dan penumpasan nabi palsu serta pembangkang zakat."
+      },
+      {
+        type: "mcma",
+        topic: "Sejarah • Nilai Keteladanan Umar bin Khattab",
+        visualType: "none",
+        question: "Pilihlah <strong>3 (tiga) nilai keteladanan</strong> dari Khalifah Umar bin Khattab r.a. yang dapat diterapkan oleh siswa kelas 6 dalam kehidupan sehari-hari!",
+        options: [
+          "Bersikap tegas dan berani membela kebenaran serta keadilan",
+          "Hidup sederhana meskipun memiliki kedudukan tinggi",
+          "Peka dan peduli terhadap teman atau tetangga yang mengalami kesulitan",
+          "Membeda-bedakan perlakuan antara teman yang kaya dan yang miskin"
+        ],
+        correctIndices: [0, 1, 2],
+        explanation: "Khalifah Umar bin Khattab r.a. dikenal sebagai pemimpin yang tegas menegakkan keadilan, hidup bersahaja, dan sangat peduli kepada rakyat kecil."
+      },
+
+      // ==================== BAGIAN III: BENAR - SALAH (31 - 35) ====================
+      {
+        type: "bs",
+        topic: "Al-Qur'an • Kaidah Menyambung Huruf Hijaiah",
+        visualType: "none",
+        question: "<strong>Pernyataan:</strong><br/>Dalam penulisan huruf hijaiah bersambung pada Surah Al-Insyirah, huruf-huruf seperti Alif (<span class='arabic-inline'>ا</span>), Dal (<span class='arabic-inline'>د</span>), Dzal (<span class='arabic-inline'>ذ</span>), Ra (<span class='arabic-inline'>ر</span>), Zai (<span class='arabic-inline'>ز</span>), dan Wawu (<span class='arabic-inline'>و</span>) dapat disambung dengan huruf sebelumnya, tetapi tidak dapat disambung dengan huruf sesudahnya.",
+        options: [
+          "Benar",
+          "Salah"
+        ],
+        correctIndices: [0],
+        explanation: "Pernyataan tersebut BENAR. Keenam huruf tersebut hanya menerima sambungan dari arah kanan (huruf sebelumnya) dan tidak bisa menyambung ke arah kiri (huruf sesudahnya)."
+      },
+      {
+        type: "bs",
+        topic: "Akidah • Makna Al-Hamid dan Ash-Shabur",
+        visualType: "none",
+        question: "<strong>Pernyataan:</strong><br/>Asmaul Husna Al-Hamid berarti Allah Maha Penyabar dalam menunda hukuman bagi orang yang berdosa, sedangkan Ash-Shabur berarti Allah Maha Terpuji atas segala ciptaan dan nikmat-Nya.",
+        options: [
+          "Benar",
+          "Salah"
+        ],
+        correctIndices: [1],
+        explanation: "Pernyataan tersebut SALAH karena artinya tertukar. Yang benar: Al-Hamid berarti Allah Maha Terpuji, sedangkan Ash-Shabur berarti Allah Maha Penyabar."
+      },
+      {
+        type: "bs",
+        topic: "Akhlak • Kesantunan dan Kedamaian Bermasyarakat",
+        visualType: "none",
+        question: "<strong>Pernyataan:</strong><br/>Agama Islam mengajarkan umatnya untuk bersikap santun, menjaga kerukunan, dan berbuat adil kepada semua tetangga baik sesama muslim maupun non-Muslim demi terciptanya kedamaian di masyarakat.",
+        options: [
+          "Benar",
+          "Salah"
+        ],
+        correctIndices: [0],
+        explanation: "Pernyataan tersebut BENAR. Islam adalah agama rahmatan lil-'alamin yang menjunjung tinggi kedamaian, kesantunan, dan keadilan dalam kehidupan bertetangga."
+      },
+      {
+        type: "bs",
+        topic: "Fikih • Ketentuan Zakat dan Sedekah",
+        visualType: "none",
+        question: "<strong>Pernyataan:</strong><br/>Zakat fitrah wajib ditunaikan oleh setiap muslim yang mampu pada bulan Ramadan hingga sebelum pelaksanaan salat Idulfitri dengan ukuran 1 sha' (sekitar 2,5 kg atau 3,5 liter beras/makanan pokok) untuk diberikan kepada golongan yang berhak menerimanya.",
+        options: [
+          "Benar",
+          "Salah"
+        ],
+        correctIndices: [0],
+        explanation: "Pernyataan tersebut BENAR. Zakat fitrah wajib dibayarkan sebelum salat Idulfitri sebesar 1 sha' makanan pokok (sekitar 2,5 kg beras)."
+      },
+      {
+        type: "bs",
+        topic: "Sejarah • Keteladanan Abu Bakar dan Umar bin Khattab",
+        visualType: "none",
+        question: "<strong>Pernyataan:</strong><br/>Abu Bakar ash-Shiddiq r.a. dan Umar bin Khattab r.a. adalah dua sahabat utama Rasulullah saw. yang menjadi khalifah pertama dan kedua dalam Khulafaur Rasyidin, yang selalu mengutamakan kepentingan umat Islam di atas kepentingan pribadi mereka.",
+        options: [
+          "Benar",
+          "Salah"
+        ],
+        correctIndices: [0],
+        explanation: "Pernyataan tersebut BENAR. Abu Bakar ash-Shiddiq adalah khalifah pertama dan Umar bin Khattab adalah khalifah kedua yang menjadi teladan kepemimpinan amanah dalam sejarah Islam."
+      }
+    ];
+
+    let currentIdx = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let selectedMcmaIndices = [];
+    const letters = ["A", "B", "C", "D"];
+
+    const progressText = document.getElementById("progressText");
+    const scoreLive = document.getElementById("scoreLive");
+    const progressFill = document.getElementById("progressFill");
+    const qNumberPill = document.getElementById("qNumberPill");
+    const qTypePill = document.getElementById("qTypePill");
+    const qTopicPill = document.getElementById("qTopicPill");
+    const mcmaHint = document.getElementById("mcmaHint");
+    const visualBox = document.getElementById("visualBox");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const btnLockMcma = document.getElementById("btnLockMcma");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackStatus = document.getElementById("feedbackStatus");
+    const correctAnswerLabel = document.getElementById("correctAnswerLabel");
+    const explanationText = document.getElementById("explanationText");
+    const btnNext = document.getElementById("btnNext");
+
+    const quizArea = document.getElementById("quizArea");
+    const progressCard = document.getElementById("progressCard");
+    const resultScreen = document.getElementById("resultScreen");
+
+    function renderQuestion() {
+      const item = quizData[currentIdx];
+      const total = quizData.length;
+      selectedMcmaIndices = [];
+
+      progressText.textContent = `Progres: ${currentIdx + 1} / ${total} Soal`;
+      scoreLive.textContent = `Benar: ${correctCount} / ${total}`;
+      progressFill.style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+      qNumberPill.textContent = `Soal ${currentIdx + 1} dari ${total}`;
+      qTopicPill.textContent = item.topic;
+
+      if (item.type === "pg") {
+        qTypePill.textContent = "Pilihan Ganda";
+        qTypePill.className = "type-pill pg";
+        mcmaHint.classList.remove("show");
+        optionsList.className = "options-list";
+      } else if (item.type === "mcma") {
+        qTypePill.textContent = "PG Kompleks (Pilih > 1)";
+        qTypePill.className = "type-pill mcma";
+        mcmaHint.classList.add("show");
+        optionsList.className = "options-list";
+      } else {
+        qTypePill.textContent = "Benar / Salah";
+        qTypePill.className = "type-pill bs";
+        mcmaHint.classList.remove("show");
+        optionsList.className = "options-list bs-grid";
+      }
+
+      if (item.visualType === "arabic") {
+        visualBox.style.display = "block";
+        visualBox.innerHTML = `<div class="arabic-text">${item.visualContent}</div>`;
+      } else if (item.visualType === "table") {
+        visualBox.style.display = "block";
+        let thead = item.tableHeaders.map(h => `<th>${h}</th>`).join("");
+        let tbody = item.tableRows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+        visualBox.innerHTML = `<table class="mini-table"><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>`;
+      } else {
+        visualBox.style.display = "none";
+        visualBox.innerHTML = "";
+      }
+
+      questionText.innerHTML = item.question;
+
+      btnLockMcma.classList.remove("show");
+      feedbackBox.className = "feedback-box";
+      btnNext.classList.remove("show");
+      btnNext.textContent = currentIdx === total - 1 ? "Lihat Hasil Akhir 🏆" : "Soal Berikutnya ➔";
+
+      optionsList.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        const badgeSymbol = item.type === "mcma" ? "☐" : (item.type === "bs" ? (idx === 0 ? "✓" : "✕") : letters[idx]);
+        btn.innerHTML = `
+          <span class="opt-letter">${badgeSymbol}</span>
+          <span>${optText}</span>
+        `;
+
+        if (item.type === "mcma") {
+          btn.addEventListener("click", () => toggleMcmaOption(idx, btn));
+        } else {
+          btn.addEventListener("click", () => handleSingleAnswer(idx));
+        }
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function handleSingleAnswer(selectedIdx) {
+      const item = quizData[currentIdx];
+      const allButtons = optionsList.querySelectorAll(".option-btn");
+      const correctIdx = item.correctIndices[0];
+      const isCorrect = selectedIdx === correctIdx;
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      if (isCorrect) {
+        correctCount++;
+        feedbackBox.className = "feedback-box show is-correct";
+        feedbackStatus.innerHTML = "🎉 Masya Allah, Jawabanmu Benar!";
+      } else {
+        wrongCount++;
+        feedbackBox.className = "feedback-box show is-wrong";
+        feedbackStatus.innerHTML = "💡 Belum Tepat, Yuk Perhatikan Jawabannya!";
+      }
+
+      const prefix = item.type === "pg" ? `${letters[correctIdx]}. ` : "";
+      correctAnswerLabel.innerHTML = `Jawaban yang Benar: <strong>${prefix}${item.options[correctIdx]}</strong>`;
+      explanationText.innerHTML = item.explanation;
+
+      scoreLive.textContent = `Benar: ${correctCount} / ${quizData.length}`;
+      btnNext.classList.add("show");
+    }
+
+    function toggleMcmaOption(idx, btn) {
+      const pos = selectedMcmaIndices.indexOf(idx);
+      const letterBox = btn.querySelector(".opt-letter");
+      if (pos === -1) {
+        selectedMcmaIndices.push(idx);
+        btn.classList.add("selected-mcma");
+        letterBox.textContent = "☑";
+      } else {
+        selectedMcmaIndices.splice(pos, 1);
+        btn.classList.remove("selected-mcma");
+        letterBox.textContent = "☐";
+      }
+
+      if (selectedMcmaIndices.length > 0) {
+        btnLockMcma.classList.add("show");
+      } else {
+        btnLockMcma.classList.remove("show");
+      }
+    }
+
+    btnLockMcma.addEventListener("click", () => {
+      const item = quizData[currentIdx];
+      const allButtons = optionsList.querySelectorAll(".option-btn");
+      btnLockMcma.classList.remove("show");
+
+      const sortedSelected = [...selectedMcmaIndices].sort((a, b) => a - b);
+      const sortedCorrect = [...item.correctIndices].sort((a, b) => a - b);
+      const isExactMatch =
+        sortedSelected.length === sortedCorrect.length &&
+        sortedSelected.every((val, i) => val === sortedCorrect[i]);
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("selected-mcma");
+        const isSelected = sortedSelected.includes(idx);
+        const isRight = sortedCorrect.includes(idx);
+
+        if (isRight && isSelected) {
+          btn.classList.add("correct");
+          btn.querySelector(".opt-letter").textContent = "✓";
+        } else if (isRight && !isSelected) {
+          btn.classList.add("missed");
+          btn.querySelector(".opt-letter").textContent = "✓";
+        } else if (!isRight && isSelected) {
+          btn.classList.add("wrong");
+          btn.querySelector(".opt-letter").textContent = "✕";
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      if (isExactMatch) {
+        correctCount++;
+        feedbackBox.className = "feedback-box show is-correct";
+        feedbackStatus.innerHTML = "🎉 Masya Allah, Semua Pilihanmu Tepat!";
+      } else {
+        wrongCount++;
+        feedbackBox.className = "feedback-box show is-wrong";
+        feedbackStatus.innerHTML = "💡 Pilihanmu Belum Sepenuhnya Tepat, Perhatikan Jawaban Benarnya!";
+      }
+
+      const correctListHtml = sortedCorrect
+        .map(i => `• ${item.options[i]}`)
+        .join("<br/>");
+      correctAnswerLabel.innerHTML = `Jawaban yang Benar:<br/><strong>${correctListHtml}</strong>`;
+      explanationText.innerHTML = item.explanation;
+
+      scoreLive.textContent = `Benar: ${correctCount} / ${quizData.length}`;
+      btnNext.classList.add("show");
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (currentIdx < quizData.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      quizArea.style.display = "none";
+      progressCard.style.display = "none";
+      resultScreen.classList.add("show");
+
+      const finalPercentage = Math.round((correctCount / quizData.length) * 100);
+      document.getElementById("finalScore").textContent = finalPercentage;
+      document.getElementById("statBenar").textContent = `✅ Benar: ${correctCount}`;
+      document.getElementById("statSalah").textContent = `❌ Salah: ${wrongCount}`;
+
+      const trophy = document.getElementById("trophyIcon");
+      const title = document.getElementById("resultTitle");
+      const subtitle = document.getElementById("resultSubtitle");
+
+      if (finalPercentage >= 85) {
+        trophy.textContent = "🏆";
+        title.textContent = "Alhamdulillah, Nilai Kamu Mumtaz (Sempurna)!";
+        subtitle.textContent = "Pemahamanmu terhadap materi PAIBP Kelas 6 sudah sangat luar biasa. Pertahankan prestasimu!";
+      } else if (finalPercentage >= 70) {
+        trophy.textContent = "🌟";
+        title.textContent = "Bagus Sekali, Terus Semangat Belajar!";
+        subtitle.textContent = "Kamu sudah menguasai sebagian besar materi. Yuk ulangi sedikit lagi agar nilaimu 100!";
+      } else {
+        trophy.textContent = "📚";
+        title.textContent = "Tetap Semangat, Ayo Coba Lagi!";
+        subtitle.textContent = "Jangan menyerah ya! Baca kembali penjelasan di setiap soal lalu ulangi latihannya.";
+      }
+    }
+
+    document.getElementById("btnRestart").addEventListener("click", () => {
+      currentIdx = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      resultScreen.classList.remove("show");
+      quizArea.style.display = "block";
+      progressCard.style.display = "block";
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
